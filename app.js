@@ -393,6 +393,8 @@ function buildPod(bot) {
 
     ${isGemBot(bot)
       ? `<button type="button" class="launch" data-gem-url="${escapeAttr(bot.url)}">🚀 Launch</button>`
+      : isCampusOnlyBot(bot)
+      ? `<button type="button" class="launch" data-campus-url="${escapeAttr(bot.url)}" data-campus-name="${escapeAttr(bot.name)}">🚀 Launch</button>`
       : `<a class="launch" href="${escapeAttr(bot.url)}" target="_blank">🚀 Launch</a>`}
 
     <details class="detail">
@@ -440,6 +442,13 @@ function formatNumber(value) {
 
 function isGemBot(bot) {
   return String(bot.url || '').includes('gemini.google.com');
+}
+
+// 電算中心 xms+ 平台資安管制（2026-12-04 公告）：這些小幫手僅限校內網路或本校 VPN。
+// 點 Launch 先跳 campus-modal.js 的提醒；要增減受管制的確吧，改這份編號清單即可。
+const CAMPUS_ONLY_NUMBERS = new Set(['001', '003']);
+function isCampusOnlyBot(bot) {
+  return CAMPUS_ONLY_NUMBERS.has(String(bot.number || '').padStart(3, '0'));
 }
 
 function splitText(value) {
