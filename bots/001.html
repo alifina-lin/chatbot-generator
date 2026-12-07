@@ -221,8 +221,9 @@ footer a{color:var(--gold)}
       <span class="badge">其他平台</span>
     </div>
     <p class="lead">CC.ai 是政治大學電算中心的資訊服務問答助理，協助校內師生與職員解答電算中心提供之各項服務問題。可回覆校園網路、電子郵件信箱、校務行政系統以及校園授權軟體等相關疑問。當你在使用電算中心服務遇到不清楚的地方時，可以先問它。</p>
-    <a class="cta" href="https://support.video.nccu.edu.tw/ai/QAservice/1?qrcodeId=7&amp;userId=3280" rel="noopener" target="_blank">🚀 開始對話</a>
+    <a class="cta" href="https://support.video.nccu.edu.tw/ai/QAservice/1?qrcodeId=7&amp;userId=3280" rel="noopener" target="_blank" data-campus-cta>🚀 開始對話</a>
     <p class="cta-note">建置於 其他平台 ・ 免費使用</p>
+    <p class="cta-note cta-campus">⚠️ 需在校內網路使用，校外請先連線本校 <a href="https://net.nccu.edu.tw/nccuvpn/" target="_blank" rel="noopener">VPN</a>（<a href="https://www.nccu.edu.tw/p/406-1000-24720,r206.php?Lang=zh-tw" target="_blank" rel="noopener">公告</a>）</p>
   </header>
 
   <section>
@@ -339,5 +340,52 @@ footer a{color:var(--gold)}
   </footer>
 
 </div>
+
+<dialog id="campusDialog" class="campus-dialog" aria-labelledby="campusT">
+  <h3 id="campusT">寫在出發前</h3>
+  <div class="campus-warn">此小幫手需在 <strong>校內網路</strong> 才能使用；人在校外時，請先連線本校 <strong>VPN</strong>。</div>
+  <ul>
+    <li>本校教職員工生於校外：請先連線 VPN，再開啟小幫手。</li>
+    <li>一般校外訪客：管制期間暫時無法使用。</li>
+    <li>沒連 VPN 時，可能出現無法連線或連線逾時。</li>
+  </ul>
+  <div class="campus-links">
+    <a href="https://net.nccu.edu.tw/nccuvpn/" target="_blank" rel="noopener">🔐 VPN 使用說明</a>
+    <a href="https://www.nccu.edu.tw/p/406-1000-24720,r206.php?Lang=zh-tw" target="_blank" rel="noopener">📢 電算中心公告</a>
+  </div>
+  <div class="campus-actions">
+    <button type="button" class="campus-cancel">取消</button>
+    <a class="campus-go" href="#" target="_blank" rel="noopener">了解，出發！</a>
+  </div>
+</dialog>
+<style>
+.campus-dialog{background:#fff;color:#111827;max-width:480px;width:calc(100% - 32px);border:3px solid #1e3a8a;box-shadow:6px 6px 0 rgba(0,0,0,.35);padding:22px;line-height:1.6;text-align:left;font-family:inherit}
+.campus-dialog::backdrop{background:rgba(15,23,42,.6)}
+.campus-dialog h3{margin:0 0 10px;font-size:20px;color:#111827}
+.campus-dialog .campus-warn{background:#eff6ff;border-left:5px solid #1e3a8a;padding:10px 12px;font-weight:700;margin:10px 0}
+.campus-dialog ul{margin:8px 0 0;padding-left:20px;font-size:14px}
+.campus-dialog li{color:#111827;margin:0}
+.campus-dialog .campus-links{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:12px;font-size:14px;font-weight:700}
+.campus-dialog .campus-links a{color:#1e3a8a;text-decoration:underline}
+.campus-dialog .campus-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.campus-dialog .campus-actions a,.campus-dialog .campus-actions button{font:inherit;font-weight:900;padding:10px 16px;border:3px solid #1e3a8a;cursor:pointer;text-decoration:none;color:#111827;background:#fff}
+.campus-dialog .campus-actions .campus-go{background:#facc15}
+.campus-dialog :focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.cta-campus a{color:inherit;text-decoration:underline}
+</style>
+<script>
+(function(){
+  var dlg=document.getElementById('campusDialog'), cta=document.querySelector('[data-campus-cta]');
+  if(!dlg||!cta||typeof dlg.showModal!=='function') return;
+  var go=dlg.querySelector('.campus-go');
+  cta.addEventListener('click',function(e){ e.preventDefault(); go.href=cta.href; dlg.showModal(); go.focus(); });
+  dlg.querySelector('.campus-cancel').addEventListener('click',function(){ dlg.close(); });
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+  go.addEventListener('click',function(){
+    if(typeof gtag==='function') gtag('event','launch_click',{chatbot_name:document.querySelector('h1').textContent.trim(),destination_url:go.href});
+    dlg.close();
+  });
+})();
+</script>
 </body>
 </html>
